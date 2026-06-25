@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Éden Incorporadora — Natureza e Arquitetura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root { --green: #3d6b4f; --green-light: #5a8f6e; --terracotta: #c4735a; --cream: #f5f0eb; --sand: #e8e0d8; --dark: #1e2a24; --text: #2d302c; --text-light: #7a8079; --white: #fdfcfa; --font-serif: 'Instrument Serif', serif; --font-sans: 'DM Sans', 'Inter', sans-serif; }
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); background: var(--white); color: var(--text); overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+::selection { background: var(--green); color: var(--white); }
+
+/* === ORGANIC SHAPES === */
+.blob { position: fixed; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: 0; opacity: .15; }
+.blob-1 { width: 500px; height: 500px; background: var(--green); top: -200px; right: -100px; animation: floatBlob 20s infinite alternate ease-in-out; }
+.blob-2 { width: 400px; height: 400px; background: var(--terracotta); bottom: -100px; left: -100px; animation: floatBlob 25s infinite alternate-reverse ease-in-out; }
+@keyframes floatBlob { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(60px, 40px) scale(1.2); } }
+
+/* === NAV === */
+nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; transition: .5s cubic-bezier(.25,.1,.25,1); }
+nav.scrolled { background: rgba(253,252,250,.9); backdrop-filter: blur(16px); padding: 1.2rem 4rem; box-shadow: 0 1px 0 rgba(61,107,79,.08); }
+.logo { font-family: var(--font-serif); font-size: 1.8rem; color: var(--green); line-height: 1; }
+.logo em { font-style: italic; }
+.logo small { display: block; font-family: var(--font-sans); font-size: .55rem; text-transform: uppercase; letter-spacing: 4px; color: var(--text-light); font-style: normal; }
+.nav-links { display: flex; gap: 2.8rem; align-items: center; }
+.nav-links a { font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 400; position: relative; transition: .3s; }
+.nav-links a::before { content: ''; position: absolute; bottom: -4px; left: 0; width: 100%; height: 1px; background: var(--green); transform: scaleX(0); transition: .4s cubic-bezier(.25,.1,.25,1); transform-origin: right; }
+.nav-links a:hover::before { transform: scaleX(1); transform-origin: left; }
+.nav-cta { background: var(--green); color: var(--white) !important; padding: .6rem 1.6rem; border-radius: 50px; font-size: .7rem !important; letter-spacing: 2px; }
+.nav-cta:hover { background: var(--green-light); }
+.menu-toggle { display: none; flex-direction: column; gap: 4px; cursor: pointer; background: none; border: none; }
+.menu-toggle span { width: 26px; height: 2px; background: var(--dark); border-radius: 2px; transition: .3s; }
+
+/* === HERO === */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 0 4rem; overflow: hidden; background: var(--cream); }
+.hero::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40%; background: linear-gradient(to top, var(--white), transparent); pointer-events: none; z-index: 1; }
+.hero-content { position: relative; z-index: 2; max-width: 560px; }
+.hero-label { display: flex; align-items: center; gap: .8rem; margin-bottom: 2rem; }
+.hero-label .line { width: 40px; height: 1px; background: var(--green); }
+.hero-label span { font-size: .7rem; text-transform: uppercase; letter-spacing: 4px; color: var(--green); font-weight: 500; }
+.hero h1 { font-family: var(--font-serif); font-size: 5rem; line-height: .95; color: var(--dark); margin-bottom: 1.5rem; font-weight: 400; }
+.hero h1 i { font-style: italic; color: var(--green); }
+.hero p { font-size: 1rem; line-height: 1.7; color: var(--text-light); margin-bottom: 3rem; max-width: 420px; }
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn { font-family: var(--font-sans); display: inline-flex; align-items: center; gap: .8rem; padding: .9rem 2rem; font-size: .75rem; text-transform: uppercase; letter-spacing: 2.5px; border: none; cursor: pointer; transition: .4s; }
+.btn-primary { background: var(--green); color: var(--white); border-radius: 50px; }
+.btn-primary:hover { background: var(--green-light); transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(--dark); border: 1px solid var(--dark); border-radius: 50px; }
+.btn-outline:hover { background: var(--dark); color: var(--white); }
+.hero-image { position: absolute; right: 0; top: 0; width: 50%; height: 100%; z-index: 0; }
+.hero-image img { width: 100%; height: 100%; object-fit: cover; }
+.hero-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--cream) 0%, transparent 30%); }
+.hero-scroll { position: absolute; bottom: 3rem; left: 4rem; z-index: 2; display: flex; align-items: center; gap: 1rem; font-size: .65rem; text-transform: uppercase; letter-spacing: 3px; color: var(--text-light); }
+.hero-scroll .scroll-line { width: 60px; height: 1px; background: var(--text-light); position: relative; overflow: hidden; }
+.hero-scroll .scroll-line::after { content: ''; position: absolute; left: 0; top: 0; width: 40%; height: 100%; background: var(--green); animation: scrollPulse 2s infinite; }
+@keyframes scrollPulse { 0%, 100% { transform: translateX(-100%); } 50% { transform: translateX(200%); } }
+
+/* === WAVE DIVIDER === */
+.wave { position: relative; z-index: 2; margin-top: -2px; }
+.wave svg { display: block; width: 100%; height: auto; }
+
+/* === SECTION === */
+section { position: relative; z-index: 1; }
+.section-padding { padding: 8rem 4rem; }
+.section-header { margin-bottom: 4rem; }
+.section-tag { display: inline-flex; align-items: center; gap: .8rem; font-size: .65rem; text-transform: uppercase; letter-spacing: 4px; color: var(--green); font-weight: 500; margin-bottom: 1rem; }
+.section-tag .line { width: 30px; height: 1px; background: var(--green); }
+.section-title { font-family: var(--font-serif); font-size: 3.2rem; line-height: 1.05; font-weight: 400; color: var(--dark); }
+.section-desc { color: var(--text-light); line-height: 1.7; max-width: 500px; margin-top: 1rem; }
+
+/* === ABOUT === */
+.about { background: var(--white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+.about-image { position: relative; }
+.about-image img { width: 100%; height: 560px; object-fit: cover; border-radius: 24px; }
+.about-image .circle-deco { position: absolute; width: 120px; height: 120px; border: 2px solid var(--terracotta); border-radius: 50%; bottom: -30px; right: -30px; pointer-events: none; }
+.about-image .circle-deco-2 { position: absolute; width: 60px; height: 60px; background: var(--terracotta); border-radius: 50%; top: -20px; left: -20px; opacity: .2; pointer-events: none; }
+.about-text h2 { font-family: var(--font-serif); font-size: 2.8rem; font-weight: 400; line-height: 1.1; margin-bottom: 1.5rem; }
+.about-text h2 i { font-style: italic; color: var(--green); }
+.about-text p { color: var(--text-light); line-height: 1.8; margin-bottom: 1.2rem; }
+.about-signature { font-family: var(--font-serif); font-size: 1.2rem; color: var(--green); margin-top: 2rem; font-style: italic; }
+
+/* === VALUES === */
+.values { background: var(--cream); }
+.values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; max-width: 1200px; margin: 0 auto; background: var(--sand); }
+.value-card { background: var(--cream); padding: 3rem 2.5rem; transition: .4s; position: relative; }
+.value-card:hover { background: var(--white); }
+.value-card .icon-circle { width: 56px; height: 56px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.2rem; margin-bottom: 1.5rem; transition: .4s; }
+.value-card:hover .icon-circle { background: var(--terracotta); transform: scale(1.1); }
+.value-card h3 { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 400; margin-bottom: .8rem; }
+.value-card p { color: var(--text-light); font-size: .9rem; line-height: 1.7; }
+
+/* === PROJECTS === */
+.projects { background: var(--white); }
+.projects-list { display: flex; flex-direction: column; gap: 6rem; max-width: 1200px; margin: 0 auto; }
+.project-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.project-row.reverse { direction: rtl; }
+.project-row.reverse > * { direction: ltr; }
+.project-image { position: relative; overflow: hidden; border-radius: 20px; }
+.project-image img { width: 100%; height: 380px; object-fit: cover; transition: .6s; }
+.project-image:hover img { transform: scale(1.04); }
+.project-image .image-frame { position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px; border: 1px solid rgba(255,255,255,.15); border-radius: 14px; pointer-events: none; }
+.project-info .project-number { font-family: var(--font-serif); font-size: 4rem; color: rgba(61,107,79,.08); line-height: 1; margin-bottom: .5rem; }
+.project-info h3 { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; margin-bottom: .3rem; }
+.project-info .project-location { font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--green); margin-bottom: 1rem; }
+.project-info p { color: var(--text-light); line-height: 1.7; margin-bottom: 1.5rem; }
+.project-info .project-tags { display: flex; gap: .5rem; flex-wrap: wrap; }
+.project-info .tag { font-size: .65rem; text-transform: uppercase; letter-spacing: 1px; padding: .3rem .8rem; border: 1px solid var(--sand); border-radius: 50px; color: var(--text-light); }
+
+/* === TESTIMONIALS === */
+.testimonials { background: var(--green); color: var(--white); overflow: hidden; }
+.testimonials .section-title { color: var(--white); }
+.testimonials .section-tag { color: rgba(255,255,255,.6); }
+.testimonials .section-tag .line { background: rgba(255,255,255,.3); }
+.testimonial-slider { max-width: 700px; margin: 0 auto; text-align: center; position: relative; }
+.testimonial-slide { display: none; }
+.testimonial-slide.active { display: block; }
+.testimonial-slide blockquote { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.5; margin-bottom: 2.5rem; font-style: italic; }
+.testimonial-slide cite { font-style: normal; }
+.testimonial-slide cite strong { display: block; font-size: .9rem; text-transform: uppercase; letter-spacing: 2px; }
+.testimonial-slide cite span { font-size: .75rem; opacity: .5; }
+.testimonial-controls { display: flex; justify-content: center; gap: .8rem; margin-top: 2.5rem; }
+.testimonial-controls button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: transparent; color: var(--white); cursor: pointer; transition: .3s; font-size: .8rem; }
+.testimonial-controls button:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.5); }
+
+/* === CONTACT === */
+.contact { background: var(--white); }
+.contact-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 4rem; max-width: 1200px; margin: 0 auto; }
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.contact-form input, .contact-form textarea, .contact-form select { background: var(--cream); border: none; padding: 1rem 1.2rem; font-family: var(--font-sans); font-size: .9rem; border-radius: 12px; outline: none; transition: .3s; }
+.contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus { box-shadow: 0 0 0 2px var(--green); }
+.contact-form textarea { height: 120px; resize: none; }
+.contact-form button { background: var(--green); color: var(--white); border: none; padding: 1rem 2rem; font-family: var(--font-sans); font-size: .75rem; text-transform: uppercase; letter-spacing: 3px; cursor: pointer; border-radius: 50px; transition: .4s; display: inline-flex; align-items: center; gap: .8rem; width: fit-content; }
+.contact-form button:hover { background: var(--green-light); transform: translateY(-2px); }
+.contact-info-side { display: flex; flex-direction: column; gap: 1.5rem; }
+.contact-info-side .info-card { padding: 1.5rem; background: var(--cream); border-radius: 16px; display: flex; align-items: center; gap: 1rem; }
+.contact-info-side .info-card i { width: 44px; height: 44px; background: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--green); font-size: 1rem; flex-shrink: 0; }
+.contact-info-side .info-card div strong { display: block; font-size: .85rem; font-weight: 500; }
+.contact-info-side .info-card div span { font-size: .8rem; color: var(--text-light); }
+
+/* === FOOTER === */
+footer { background: var(--dark); color: rgba(255,255,255,.7); padding: 5rem 4rem 2rem; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto; }
+.footer-brand .logo { color: var(--white); font-size: 1.6rem; margin-bottom: .5rem; }
+.footer-brand p { font-size: .85rem; line-height: 1.7; opacity: .5; max-width: 320px; }
+.footer-social { display: flex; gap: .8rem; margin-top: 1.5rem; }
+.footer-social a { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; font-size: .8rem; transition: .3s; }
+.footer-social a:hover { border-color: var(--terracotta); color: var(--terracotta); }
+.footer-col h4 { font-family: var(--font-serif); font-size: 1rem; color: var(--white); margin-bottom: 1.5rem; font-weight: 400; }
+.footer-col ul li { margin-bottom: .7rem; }
+.footer-col ul a { font-size: .8rem; opacity: .5; transition: .3s; }
+.footer-col ul a:hover { opacity: 1; }
+.footer-bottom { text-align: center; padding-top: 2rem; margin-top: 3rem; border-top: 1px solid rgba(255,255,255,.06); font-size: .75rem; opacity: .3; letter-spacing: 1px; }
+
+/* === ANIMATIONS === */
+.reveal { opacity: 0; transform: translateY(30px); transition: 1s cubic-bezier(.25,.1,.25,1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  nav, .hero { padding-left: 2rem; padding-right: 2rem; }
+  nav.scrolled { padding-left: 2rem; padding-right: 2rem; }
+  .section-padding { padding: 5rem 2rem; }
+  .hero h1 { font-size: 3.5rem; }
+  .hero-image { width: 45%; }
+  .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .project-row { grid-template-columns: 1fr; gap: 2rem; }
+  .project-row.reverse { direction: ltr; }
+  .values-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(253,252,250,.98); flex-direction: column; justify-content: center; align-items: center; gap: 2rem; font-size: 1.2rem; }
+  .nav-links.open { display: flex; }
+  .nav-links a { font-size: 1rem; }
+  .menu-toggle { display: flex; z-index: 101; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero-image { display: none; }
+  .hero-content { max-width: 100%; }
+  .hero-scroll { left: 2rem; }
+  .section-title { font-size: 2.2rem; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .about-image img { height: 350px; }
+}
+</style>
+</head>
+<body>
+
+<div class="blob blob-1"></div>
+<div class="blob blob-2"></div>
+
+<nav id="nav">
+  <div class="logo">Éden<small>Incorporadora</small></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#hero">Início</a></li>
+    <li><a href="#about">Sobre</a></li>
+    <li><a href="#projects">Projetos</a></li>
+    <li><a href="#values">Valores</a></li>
+    <li><a href="#contact" class="nav-cta">Fale Conosco</a></li>
+  </ul>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-label">
+      <span class="line"></span>
+      <span>Desde 2010</span>
+    </div>
+    <h1>Onde a natureza<br>encontra o <i>lar</i></h1>
+    <p>A Éden nasceu da crença de que a arquitetura pode — e deve — coexistir em harmonia com o meio ambiente. Cada projeto é uma celebração da vida ao ar livre.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">Conheça Nossos Projetos <i class="fas fa-arrow-right"></i></a>
+      <a href="#about" class="btn btn-outline">Nossa História</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=80" alt="Natureza e arquitetura">
+  </div>
+  <div class="hero-scroll">
+    <span>Role para explorar</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<div class="wave">
+  <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 40C240 80 480 0 720 40C960 80 1200 0 1440 40V80H0V40Z" fill="var(--white)"/>
+  </svg>
+</div>
+
+<section class="about section-padding" id="about">
+  <div class="about-grid">
+    <div class="about-image reveal">
+      <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800&q=80" alt="Escritório Éden">
+      <div class="circle-deco"></div>
+      <div class="circle-deco-2"></div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-tag">
+        <span class="line"></span>
+        <span>Nossa Essência</span>
+      </div>
+      <h2>Arquitetura que <i>abraça</i> a vida</h2>
+      <p>Na Éden, cada empreendimento é pensado como um ecossistema. Priorizamos materiais sustentáveis, áreas verdes generosas e soluções que reduzem o impacto ambiental sem abrir mão do conforto.</p>
+      <p>Nossa equipe multidisciplinar reúne arquitetos, engenheiros ambientais e paisagistas que trabalham juntos desde o primeiro traço até a entrega das chaves.</p>
+      <div class="about-signature">— Propósito que se constrói.</div>
+    </div>
+  </div>
+</section>
+
+<section class="values section-padding" id="values">
+  <div class="section-header reveal" style="max-width:1200px;margin-left:auto;margin-right:auto;padding:0;">
+    <div class="section-tag">
+      <span class="line"></span>
+      <span>Pilares</span>
+    </div>
+    <h2 class="section-title">Nossos valores<br>são nossa fundação</h2>
+  </div>
+  <div class="values-grid">
+    <div class="value-card reveal reveal-delay-1">
+      <div class="icon-circle"><i class="fas fa-seedling"></i></div>
+      <h3>Sustentabilidade Real</h3>
+      <p>Certificação AQUA-HQE em todos os projetos. Energia solar, captação de água da chuva e materiais de baixo carbono.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-2">
+      <div class="icon-circle"><i class="fas fa-hand-holding-heart"></i></div>
+      <h3>Bem-Estar</h3>
+      <p>Espaços pensados para promover qualidade de vida, com iluminação natural, ventilação cruzada e áreas de convívio.</p>
+    </div>
+    <div class="value-card reveal reveal-delay-3">
+      <div class="icon-circle"><i class="fas fa-tree"></i></div>
+      <h3>Integração Verde</h3>
+      <p>Mínimo de 30% de área permeável em cada terreno. Jardins verticais, telhados verdes e espécies nativas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="projects section-padding" id="projects">
+  <div class="section-header reveal" style="max-width:1200px;margin-left:auto;margin-right:auto;padding:0;">
+    <div class="section-tag">
+      <span class="line"></span>
+      <span>Portfólio</span>
+    </div>
+    <h2 class="section-title">Projetos que<br>florescem na cidade</h2>
+  </div>
+  <div class="projects-list">
+    <div class="project-row reveal">
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Residencial Flora">
+        <div class="image-frame"></div>
+      </div>
+      <div class="project-info">
+        <div class="project-number">01</div>
+        <h3>Residencial Flora</h3>
+        <div class="project-location">Campinas, SP — 2024</div>
+        <p>36 unidades com jardins privativos e fachada verde. Cada apartamento possui uma varanda-jardim com irrigação automatizada.</p>
+        <div class="project-tags">
+          <span class="tag">Área verde: 1.200m²</span>
+          <span class="tag">48 vagas bike</span>
+          <span class="tag">LEED Gold</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-row reverse reveal">
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80" alt="Parque das Águas">
+        <div class="image-frame"></div>
+      </div>
+      <div class="project-info">
+        <div class="project-number">02</div>
+        <h3>Parque das Águas</h3>
+        <div class="project-location">Belo Horizonte, MG — 2023</div>
+        <p>Condomínio-clube com 12 torres integradas a um parque linear de 8.000m². Lagoa de tratamento natural e horta comunitária.</p>
+        <div class="project-tags">
+          <span class="tag">8.000m² parque</span>
+          <span class="tag">Lagoa natural</span>
+          <span class="tag">Horta comunitária</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-row reveal">
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800&q=80" alt="Edifício Horizonte">
+        <div class="image-frame"></div>
+      </div>
+      <div class="project-info">
+        <div class="project-number">03</div>
+        <h3>Edifício Horizonte</h3>
+        <div class="project-location">São Paulo, SP — 2022</div>
+        <p>Primeiro edifício residencial carbono neutro da cidade. Fachada com painéis fotovoltaicos integrados e sistema de reuso de água.</p>
+        <div class="project-tags">
+          <span class="tag">Carbono neutro</span>
+          <span class="tag">Fachada fotovoltaica</span>
+          <span class="tag">Reuso de água</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials section-padding">
+  <div class="section-header reveal" style="max-width:1200px;margin-left:auto;margin-right:auto;padding:0;">
+    <div class="section-tag">
+      <span class="line"></span>
+      <span>Depoimentos</span>
+    </div>
+    <h2 class="section-title">O que nossos<br>clientes dizem</h2>
+  </div>
+  <div class="testimonial-slider">
+    <div class="testimonial-slide active">
+      <blockquote>"A Éden não construiu apenas nossa casa — criou um lar em sintonia com a natureza. Cada ambiente respira tranquilidade. A entrega foi impecável."</blockquote>
+      <cite><strong>Juliana e Marcos Andrade</strong><span>Residencial Flora</span></cite>
+    </div>
+    <div class="testimonial-slide">
+      <blockquote>"O compromisso da Éden com a sustentabilidade nos conquistou. O projeto superou nossas expectativas e o pós-venda é excepcional."</blockquote>
+      <cite><strong>Fernanda Oliveira</strong><span>Parque das Águas</span></cite>
+    </div>
+    <div class="testimonial-slide">
+      <blockquote>"Profissionalismo e respeito ao meio ambiente caminham juntos na Éden. O Edifício Horizonte é uma referência em construção sustentável."</blockquote>
+      <cite><strong>Dr. Roberto Campos</strong><span>Edifício Horizonte</span></cite>
+    </div>
+    <div class="testimonial-controls">
+      <button id="prevTestimonial"><i class="fas fa-arrow-left"></i></button>
+      <button id="nextTestimonial"><i class="fas fa-arrow-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<section class="contact section-padding" id="contact">
+  <div class="section-header reveal" style="max-width:1200px;margin-left:auto;margin-right:auto;padding:0;">
+    <div class="section-tag">
+      <span class="line"></span>
+      <span>Contato</span>
+    </div>
+    <h2 class="section-title">Vamos plantar<br>uma ideia juntos?</h2>
+  </div>
+  <div class="contact-grid">
+    <form class="contact-form reveal" onsubmit="event.preventDefault();alert('Obrigado pelo contato, ${document.getElementById('nomeEden').value || '!'} Em breve retornaremos.')">
+      <div class="form-row">
+        <input type="text" id="nomeEden" placeholder="Nome completo" required>
+        <input type="email" placeholder="E-mail" required>
+      </div>
+      <div class="form-row">
+        <input type="tel" placeholder="WhatsApp">
+        <select>
+          <option value="">Interesse</option>
+          <option>Residencial</option>
+          <option>Comercial</option>
+          <option>Investimento</option>
+          <option>Parceria</option>
+        </select>
+      </div>
+      <textarea placeholder="Conte sobre seu projeto ou ideia..." required></textarea>
+      <button type="submit">Enviar Mensagem <i class="fas fa-leaf"></i></button>
+    </form>
+    <div class="contact-info-side reveal reveal-delay-1">
+      <div class="info-card">
+        <i class="fas fa-map-marker-alt"></i>
+        <div><strong>Visite nosso showroom</strong><span>Rua das Palmeiras, 890 — Jardim Botânico, Curitiba — PR</span></div>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-phone-alt"></i>
+        <div><strong>Ligue para nós</strong><span>(41) 3333-4444</span></div>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-envelope"></i>
+        <div><strong>Envie um e-mail</strong><span>contato@edenincorporadora.com.br</span></div>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-clock"></i>
+        <div><strong>Horário de atendimento</strong><span>Seg–Sex: 8h–18h | Sáb: 9h–13h</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Éden<small style="color:rgba(255,255,255,.4);">Incorporadora</small></div>
+      <p>Construindo em harmonia com a natureza desde 2010. Cada projeto é um compromisso com o futuro do planeta.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-pinterest"></i></a>
+        <a href="#"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navegação</h4>
+      <ul>
+        <li><a href="#hero">Início</a></li>
+        <li><a href="#about">Sobre</a></li>
+        <li><a href="#projects">Projetos</a></li>
+        <li><a href="#values">Valores</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#">Incorporação</a></li>
+        <li><a href="#">Projetos Sustentáveis</a></li>
+        <li><a href="#">Paisagismo</a></li>
+        <li><a href="#">Consultoria ESG</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacidade</a></li>
+        <li><a href="#">Termos</a></li>
+        <li><a href="#">LGPD</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Éden Incorporadora Ltda. Todos os direitos reservados.<br>
+    Desenvolvido por <strong>VolpiLab</strong> - Web Studio
+  </div>
+</footer>
+
+<script>
+// NAV
+const nav = document.getElementById('nav');
+const toggle = document.getElementById('menuToggle');
+const links = document.getElementById('navLinks');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 80));
+toggle.addEventListener('click', () => links.classList.toggle('open'));
+document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+// SCROLL REVEAL
+new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: .15 }).observeAll = els => els.forEach(el => this.observe(el));
+document.querySelectorAll('.reveal').forEach(el => {
+  new IntersectionObserver(entries => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: .15 }).observe(el);
+});
+
+// TESTIMONIALS
+const slides = document.querySelectorAll('.testimonial-slide');
+const prevBtn = document.getElementById('prevTestimonial');
+const nextBtn = document.getElementById('nextTestimonial');
+let currentSlide = 0;
+function showSlide(idx) {
+  slides.forEach(s => s.classList.remove('active'));
+  slides[idx].classList.add('active');
+  currentSlide = idx;
+}
+prevBtn.addEventListener('click', () => showSlide((currentSlide - 1 + slides.length) % slides.length));
+nextBtn.addEventListener('click', () => showSlide((currentSlide + 1) % slides.length));
+setInterval(() => showSlide((currentSlide + 1) % slides.length), 5000);
+</script>
+</body>
+</html>
